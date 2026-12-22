@@ -40,7 +40,7 @@ curl -s https://api.supabird.io/v1/me -H "X-API-Key: $SUPABIRD_API_KEY"
 
 `GET /v1/me` is the connection test. It returns the account name, `x_username`, `plan`, `handles`, `social_sets_count` and `auth.type`. Use it first to check that the key works.
 
-A SupaBird Pro plan or free trial is required: without one every call returns `402 plan_required` (or `credits_exhausted`). Tell the user to start or renew a plan in the app. Keys are made in the app; OAuth ("Connect SupaBird") exists only for apps SupaBird registers by hand, so use an API key.
+A SupaBird paid plan or free trial is required: without one every call returns `402 plan_required` (or `credits_exhausted`). Tell the user to start or renew a paid plan in the app. Keys are made in the app; OAuth ("Connect SupaBird") exists only for apps SupaBird registers by hand, so use an API key.
 
 ## Social sets
 
@@ -127,7 +127,7 @@ Calls that take longer than about 20 seconds answer `202 {"job_id": "..."}` inst
 - **Rate limit:** 60 requests a minute per key, 20 of them writes. Over it the API answers `429` with a `Retry-After` header (seconds): wait that long, then retry. `X-RateLimit-Limit` and `X-RateLimit-Remaining` are sent on responses.
 - Errors are JSON: `{"error": "<code>", "message": "<text>"}`.
 - `401 missing_credentials` / `invalid_api_key`: the key is missing or wrong (revoked keys stop on the next request).
-- `402 plan_required` / `credits_exhausted`: the account needs a Pro plan or trial, or more credits. Tell the user; do not retry.
+- `402 plan_required` / `credits_exhausted`: the account needs a paid plan or free trial, or more credits. Tell the user; do not retry.
 - `409 social_set_required`: the account has several sets, ask which. `409 social_set_paused`, `409 no_free_slot`, `409 already_scheduled`: report it.
 - `413 payload_too_large`: the body is over 256 KB.
 - `422 media_expired`, `media_too_many`, `media_not_supported`, `request_failed`: report the message.

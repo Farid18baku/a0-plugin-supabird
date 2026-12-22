@@ -14,7 +14,7 @@ The skill tells the agent to prefer drafts and to ask you before it publishes, s
 
 ## Requirements
 
-- A SupaBird account on a **Pro plan or a free trial** (the [API](https://api.supabird.io/v1/docs) needs it).
+- A SupaBird **paid plan or free trial** (the [API](https://api.supabird.io/v1/docs) needs it). SupaBird is a paid app with no free plan.
 - An API key: in SupaBird, **Profile → API & Apps**. It starts with `sb_live_` and is shown once.
 - Generating ideas costs $0.01 per idea from your SupaBird account.
 
